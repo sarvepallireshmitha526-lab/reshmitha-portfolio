@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Reshmitha</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .education-section,
+        .skills-section,
+        .exploration-section,
+        .timeline-section,
+        .social-section {
+            max-width: 1050px;
+            margin: 55px auto;
+            padding: 35px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+        }
+
+        .education-section h2,
+        .skills-section h2,
+        .exploration-section h2,
+        .timeline-section h2,
+        .social-section h2 {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .education-card {
+            padding: 28px;
+            border-left: 4px solid #60a5fa;
+            background: rgba(96, 165, 250, 0.08);
+            border-radius: 10px;
+        }
+
+        .education-card h3 {
+            color: #ffffff;
+            font-size: 1.35rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .education-card p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin: 8px 0;
+        }
+
+        .education-status,
+        .skill-level {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: #93c5fd;
+            background: rgba(96, 165, 250, 0.12);
+            font-size: 0.85rem;
+        }
+
+        .skills-intro,
+        .exploration-intro,
+        .social-intro {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .skills-grid,
+        .exploration-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .skill-card,
+        .exploration-card {
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(96, 165, 250, 0.06);
+            border-radius: 14px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-card:hover,
+        .exploration-card:hover {
+            transform: translateY(-5px);
+            border-color: #60a5fa;
+        }
+
+        .skill-card h3,
+        .exploration-card h3 {
+            color: #93c5fd;
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+        }
+
+        .skill-card p,
+        .exploration-card p {
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        .exploration-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .about-section p {
+            line-height: 1.9;
+        }
+
+        /* MISSION 22: PROFESSIONAL TIMELINE */
+
+        .timeline-intro {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .timeline {
+            position: relative;
+            margin-left: 12px;
+            padding-left: 35px;
+            border-left: 2px solid rgba(96, 165, 250, 0.5);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            padding: 25px;
+            background: rgba(96, 165, 250, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            border-color: #60a5fa;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -46px;
+            top: 27px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #60a5fa;
+            border: 4px solid #0f172a;
+            box-shadow: 0 0 12px rgba(96, 165, 250, 0.5);
+        }
+
+        .timeline-item h3 {
+            color: #93c5fd;
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+
+        .timeline-item p {
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+
+        .timeline-label {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: rgba(96, 165, 250, 0.12);
+            color: #93c5fd;
+            font-size: 0.8rem;
+        }
+
+        /* MISSION 24: SOCIAL LINKS */
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .social-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            min-height: 170px;
+            padding: 22px;
+            text-decoration: none;
+            background: rgba(96, 165, 250, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 15px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .social-card:hover {
+            transform: translateY(-6px);
+            border-color: #60a5fa;
+        }
+
+        .social-icon {
+            font-size: 2rem;
+        }
+
+        .social-card h3 {
+            color: #93c5fd;
+            font-size: 1.15rem;
+        }
+
+        .social-card p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            overflow-wrap: anywhere;
+        }
+
+        .social-status {
+            color: #93c5fd;
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: rgba(96, 165, 250, 0.12);
+        }
+
+        .social-card.coming-soon {
+            cursor: default;
+        }
+
+        .social-card.coming-soon:hover {
+            transform: none;
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        @media (max-width: 600px) {
+            .education-section,
+            .skills-section,
+            .exploration-section,
+            .timeline-section,
+            .social-section {
+                margin: 30px 15px;
+                padding: 22px;
+            }
+
+            .education-card {
+                padding: 20px;
+            }
+
+            .education-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .skills-grid,
+            .exploration-grid,
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                padding-left: 25px;
+            }
+
+            .timeline-item::before {
+                left: -36px;
+            }
+
+            .timeline-item {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MY PORTFOLIO</a>
+            <a href="index.html" class="nav-link">Back to Home</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="about-hero">
+            <h1>Beyond the Classroom.</h1>
+            <p>
+                My journey is shaped by curiosity, continuous learning,
+                and the desire to explore ideas beyond conventional boundaries.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2>My Academic Journey</h2>
+            <p>
+                I am an undergraduate engineering student interested
+                in understanding how technology can solve practical problems.
+                My academic journey encourages me to explore programming,
+                databases, artificial intelligence, machine learning,
+                and interdisciplinary ideas.
+            </p>
+        </section>
+
+        <section class="education-section">
+            <h2>Education</h2>
+
+            <div class="education-card">
+                <h3>
+                    Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya
+                    (SCSVMV)
+                </h3>
+
+                <p><strong>Degree:</strong> Bachelor of Engineering (B.E.)</p>
+
+                <p>
+                    <strong>Specialization:</strong>
+                    Artificial Intelligence and Machine Learning (AI & ML)
+                </p>
+
+                <p>
+                    <strong>Academic Status:</strong>
+                    Currently Pursuing
+                </p>
+
+                <span class="education-status">
+                    Undergraduate Student
+                </span>
+            </div>
+        </section>
+
+        <section class="skills-section">
+            <h2>Technical Skills</h2>
+
+            <p class="skills-intro">
+                I am developing my technical knowledge through academic
+                learning, hands-on projects, and independent exploration
+                across different areas of technology.
+            </p>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <h3>Database Management</h3>
+                    <p>
+                        PostgreSQL<br>
+                        SQL<br>
+                        Table Creation<br>
+                        CRUD Operations<br>
+                        Data Management
+                    </p>
+                    <span class="skill-level">Project Experience</span>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Programming & Web Development</h3>
+                    <p>
+                        Python<br>
+                        Java<br>
+                        HTML<br>
+                        CSS<br>
+                        JavaScript
+                    </p>
+                    <span class="skill-level">Learning & Development</span>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Artificial Intelligence & Machine Learning</h3>
+                    <p>
+                        Artificial Intelligence<br>
+                        Machine Learning<br>
+                        TensorFlow<br>
+                        PyTorch
+                    </p>
+                    <span class="skill-level">Currently Learning</span>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Geospatial Technology</h3>
+                    <p>
+                        GeoLibre<br>
+                        Geospatial Data Exploration<br>
+                        Satellite Tracking<br>
+                        GIS Concepts
+                    </p>
+                    <span class="skill-level">Project Exploration</span>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Visualization & Research</h3>
+                    <p>
+                        Blender<br>
+                        3D Visualization<br>
+                        Research-based Projects<br>
+                        Data Exploration
+                    </p>
+                    <span class="skill-level">Exploring</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="exploration-section">
+            <h2>Interests & Exploration</h2>
+
+            <p class="exploration-intro">
+                Beyond my academic studies, I enjoy exploring different
+                disciplines that connect science, technology, geography,
+                creativity, and culture.
+            </p>
+
+            <div class="exploration-grid">
+
+                <div class="exploration-card">
+                    <div class="exploration-icon">🛰️</div>
+                    <h3>Space & Satellite Systems</h3>
+                    <p>
+                        Exploring satellite technology, orbital systems,
+                        space research, and the challenges of space debris.
+                    </p>
+                </div>
+
+                <div class="exploration-card">
+                    <div class="exploration-icon">🌍</div>
+                    <h3>Geography & Geospatial Technology</h3>
+                    <p>
+                        Interested in Earth observation, digital mapping,
+                        geospatial data, natural events, and understanding
+                        our changing world.
+                    </p>
+                </div>
+
+                <div class="exploration-card">
+                    <div class="exploration-icon">🎨</div>
+                    <h3>3D & Creative Technology</h3>
+                    <p>
+                        Exploring digital visualization, 3D environments,
+                        creative tools, and visual storytelling.
+                    </p>
+                </div>
+
+                <div class="exploration-card">
+                    <div class="exploration-icon">🪷</div>
+                    <h3>Culture, Arts & Storytelling</h3>
+                    <p>
+                        Interested in traditional Indian arts, kolams,
+                        cultural practices, cooking, music, and
+                        storytelling traditions.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="timeline-section">
+            <h2>My Journey So Far</h2>
+
+            <p class="timeline-intro">
+                A growing journey of academic learning, project development,
+                and exploration across technology and research.
+            </p>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <span class="timeline-label">Academic Foundation</span>
+                    <h3>Engineering Education</h3>
+                    <p>
+                        Pursuing a Bachelor of Engineering in Artificial
+                        Intelligence and Machine Learning at
+                        Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-label">Database Project</span>
+                    <h3>Inventory Management System</h3>
+                    <p>
+                        Developed an inventory management project using
+                        PostgreSQL and SQL, applying database concepts,
+                        table creation, CRUD operations, and data management.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-label">Space Technology Project</span>
+                    <h3>ORBIT GUARD</h3>
+                    <p>
+                        Exploring satellite and space debris tracking
+                        through a project that connects orbital data,
+                        programming, and database technologies.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-label">Geospatial Exploration</span>
+                    <h3>Mapping & Geographic Research</h3>
+                    <p>
+                        Exploring GeoLibre and geospatial technologies
+                        to understand geographic data, environmental
+                        challenges, and research applications.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-label">Continuous Learning</span>
+                    <h3>Exploring New Technologies</h3>
+                    <p>
+                        Continuing to learn programming, AI and machine
+                        learning, geospatial systems, 3D visualization,
+                        and interdisciplinary technologies.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2>My Learning Philosophy</h2>
+            <p>
+                I believe learning becomes meaningful when theoretical
+                knowledge is connected with practical implementation.
+                I enjoy experimenting with ideas, building projects,
+                understanding systems, and learning through exploration.
+            </p>
+        </section>
+
+        <section class="about-section">
+            <h2>My Vision</h2>
+            <p>
+                My goal is to keep learning across disciplines,
+                develop meaningful projects, and contribute to solutions
+                that connect technology with real-world challenges.
+            </p>
+
+            <a href="index.html#projects" class="btn">
+                Explore My Projects
+            </a>
+        </section>
+
+        <!-- MISSION 24: CONNECT WITH ME -->
+
+        <section class="social-section">
+            <h2>Connect With Me</h2>
+
+            <p class="social-intro">
+                I welcome opportunities to connect, exchange ideas,
+                and explore meaningful work across technology and research.
+            </p>
+
+            <div class="social-grid">
+
+                <a
+                    href="mailto:sarvepallireshmitha526@gmail.com"
+                    class="social-card"
+                >
+                    <div class="social-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>sarvepallireshmitha526@gmail.com</p>
+                    <span class="social-status">Send Me an Email</span>
+                </a>
+
+                <div class="social-card coming-soon">
+                    <div class="social-icon">💻</div>
+                    <h3>GitHub</h3>
+                    <p>Project repositories and code</p>
+                    <span class="social-status">Coming Soon</span>
+                </div>
+
+                <div class="social-card coming-soon">
+                    <div class="social-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <p>Professional profile and connections</p>
+                    <span class="social-status">Coming Soon</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Reshmitha | Exploring. Learning. Building.</p>
+    </footer>
+
+</body>
+</html>

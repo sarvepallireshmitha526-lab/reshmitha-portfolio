@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reshmitha | Technology & Exploration</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .project-learning {
+            max-width: 850px;
+            margin: 30px auto 0;
+            padding: 25px;
+            background: rgba(96, 165, 250, 0.07);
+            border-left: 4px solid #60a5fa;
+            border-radius: 10px;
+        }
+
+        .project-learning h4 {
+            color: #93c5fd;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .project-learning p {
+            color: #cbd5e1;
+            line-height: 1.9;
+        }
+
+        .project-tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .project-tech-stack span {
+            padding: 9px 16px;
+            color: #93c5fd;
+            background: rgba(96, 165, 250, 0.12);
+            border: 1px solid rgba(96, 165, 250, 0.25);
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 650px) {
+            .project-learning {
+                margin: 25px 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <nav>
+
+            <h2>MY PORTFOLIO</h2>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <ul id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- HOME -->
+
+    <section id="home">
+
+        <p class="intro-label">
+            COMPUTER SCIENCE ENGINEERING STUDENT
+        </p>
+
+        <h1>
+            Hello, I'm <span>Reshmitha.</span>
+        </h1>
+
+        <h3>
+            Exploring Technology. Building Solutions.
+        </h3>
+
+        <p class="hero-description">
+            I am a Computer Science Engineering student
+            interested in database systems, software
+            development and multidisciplinary technology.
+
+            I enjoy learning through practical projects,
+            experimenting with ideas and developing
+            solutions that connect technology with
+            real-world challenges.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#projects">
+                Explore My Projects
+            </a>
+
+            <a href="about.html" class="secondary-button">
+                Discover My Journey
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <p class="section-label">GET TO KNOW ME</p>
+
+        <h2>About Me</h2>
+
+        <div class="about-content">
+
+            <div class="about-text">
+
+                <h3>Curiosity is where my journey begins.</h3>
+
+                <p>
+                    I'm Reshmitha, a Computer Science Engineering
+                    student with a multidisciplinary outlook.
+
+                    I enjoy exploring how technology can connect
+                    different fields and solve meaningful problems.
+                </p>
+
+                <p>
+                    My interests extend beyond conventional
+                    software development into geospatial
+                    technology, satellite systems, research
+                    and creative visualization.
+                </p>
+
+                <p>
+                    I believe in continuous learning,
+                    experimentation and building things
+                    that create value.
+                </p>
+
+                <a href="about.html" class="btn">
+                    Learn More About Me
+                </a>
+
+            </div>
+
+            <div class="about-details">
+
+                <div class="detail-card">
+                    <h3>01</h3>
+                    <p>Technology</p>
+                </div>
+
+                <div class="detail-card">
+                    <h3>02</h3>
+                    <p>Research</p>
+                </div>
+
+                <div class="detail-card">
+                    <h3>03</h3>
+                    <p>Creativity</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <p class="section-label">TECHNOLOGIES USED</p>
+
+        <h2>Inventory Management – Tech Stack</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+
+                <h3>Database</h3>
+
+                <p>PostgreSQL</p>
+                <p>SQL</p>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h3>Database Operations</h3>
+
+                <p>Table Creation</p>
+                <p>CRUD Operations</p>
+                <p>Data Management</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <p class="section-label">MY WORK</p>
+
+        <h2>Featured Project</h2>
+
+        <div class="project-card">
+
+            <p class="project-number">PROJECT 01</p>
+
+            <h3>Inventory Management System</h3>
+
+            <p class="project-description">
+                A database-focused project developed using
+                PostgreSQL and SQL to organize and manage
+                inventory information through structured
+                database operations.
+            </p>
+
+            <div class="project-details">
+
+                <div>
+                    <h4>DOMAIN</h4>
+                    <p>Database Management</p>
+                </div>
+
+                <div>
+                    <h4>TECHNOLOGY</h4>
+                    <p>PostgreSQL and SQL</p>
+                </div>
+
+            </div>
+
+            <div class="project-tech">
+                <span>PostgreSQL</span>
+                <span>SQL</span>
+                <span>CRUD Operations</span>
+            </div>
+
+        </div>
+
+        <!-- WHAT I LEARNED -->
+
+        <div class="project-learning">
+
+            <h4>What I Learned</h4>
+
+            <p>
+                This project gave me practical experience
+                working with PostgreSQL and SQL. I learned
+                how to organize information using relational
+                database tables, write SQL queries and
+                perform basic data management operations.
+
+                It helped me develop a better understanding
+                of database concepts and how structured
+                information can be managed effectively.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <p class="section-label">LET'S CONNECT</p>
+
+        <h2>Contact Me</h2>
+
+        <div class="contact-card">
+
+            <h3>Have an opportunity or an idea?</h3>
+
+            <p>
+                I'm interested in connecting with people,
+                exploring opportunities and learning
+                through meaningful projects.
+            </p>
+
+            <a href="mailto:sarvepallireshmitha526@gmail.com">
+                Send Me an Email
+            </a>
+
+            <p>
+                sarvepallireshmitha526@gmail.com
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <h3>RESHMITHA</h3>
+
+            <p>
+                Exploring technology, research
+                and meaningful ideas.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Reshmitha. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
